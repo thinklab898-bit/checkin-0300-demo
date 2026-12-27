@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050708">
+<title>CHECK-IN // 03:00</title>
+<meta name="description" content="A rain-soaked motel front desk at 3:00 AM. Everyone you let in must be human.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-state="title" data-overlay="none" data-guest="0" data-streamer="off">
+
+  <!-- top utility bar (small, text only) -->
+  <header id="bar">
+    <button id="btn-streamer" class="bar-btn" type="button" aria-pressed="false"><span id="stLbl">STREAMER MODE</span><span id="stState">OFF</span></button>
+    <button id="btn-sound" class="bar-btn" type="button" aria-pressed="true">♪ ON</button>
+  </header>
+
+  <div id="viewport">
+    <div id="ambient" aria-hidden="true"></div>
+    <main id="stage" aria-label="Motel front desk">
+      <div id="world">
+        <img id="scene" src="assets/scenes/guest1_trench_anomaly.webp" alt="" draggable="false">
+        <img id="shutterFx" src="assets/scenes/shutter_down.webp" alt="" draggable="false">
+        <div id="vignette"></div>
+
+        <!-- diegetic hotspots: real objects on the desk -->
+        <button id="hs-guest" class="hotspot" type="button"></button>
+        <button id="hs-crt" class="hotspot" type="button"></button>
+        <button id="hs-ledger" class="hotspot" type="button"></button>
+        <button id="hs-key" class="hotspot" type="button"></button>
+        <button id="hs-shutter" class="hotspot" type="button"></button>
+      </div>
+
+      <div id="hud"><span id="hud-time">--:--</span><span class="hud-sep">·</span><span id="hud-count">1 / 6</span></div>
+
+      <div id="subtitle" aria-live="polite"></div>
+
+      <div id="flash"></div>
+      <div id="fade"><span id="fadeTime"></span></div>
+
+      <!-- Title -->
+      <section id="titleScreen">
+        <div class="title-inner">
+          <h1 class="logo"><span class="logo-main">CHECK-IN</span><span class="logo-sub">// 03:00</span></h1>
+          <p class="hook" id="hook"></p>
+          <button id="btn-start" class="ghost-btn" type="button"></button>
+        </div>
+      </section>
+    </main>
+
+    <div id="rotateHint"></div>
+  </div>
+
+  <!-- LEDGER overlay (paper) -->
+  <div id="ledgerOverlay" class="overlay" role="dialog" aria-modal="true">
+    <div id="ledgerPaper" class="paper"></div>
+  </div>
+
+  <!-- CCTV overlay (CRT) -->
+  <div id="cctvOverlay" class="overlay overlay-dark" role="dialog" aria-modal="true">
+    <div class="crt-wrap">
+      <div class="crt">
+        <div class="crt-screen">
+          <img id="cctvImg" alt="" draggable="false">
+          <div class="crt-scan"></div>
+          <div class="crt-flick"></div>
+          <div class="crt-vig"></div>
+        </div>
+        <div class="crt-bar">
+          <span class="rec"><i></i>REC</span>
+          <span id="cctvCam"></span>
+          <span id="cctvAgo"></span>
+        </div>
+      </div>
+    </div>
+    <button class="ov-close" id="btn-close-cctv" type="button" data-act="close-cctv" aria-label="Close">✕</button>
+  </div>
+
+  <!-- WARNING / GAME OVER / ENDING result overlays (built by JS) -->
+  <div id="warnOverlay" class="overlay overlay-dark result-overlay" role="dialog" aria-modal="true"></div>
+  <div id="gameoverOverlay" class="overlay overlay-dark result-overlay" role="dialog" aria-modal="true"></div>
+  <div id="endingOverlay" class="overlay overlay-dawn result-overlay" role="dialog" aria-modal="true"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
