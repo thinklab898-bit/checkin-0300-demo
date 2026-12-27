@@ -547,6 +547,10 @@ body:not([data-state="title"]) #titleScreen { opacity: 0; pointer-events: none; 
   #hs-shutter { left: 77%;   top: 56%;   width: 19.5%; height: 38%; }
 }
 
+/* modal overlays own the screen: hide the top utility bar + rotate hint while one is open */
+body:not([data-overlay="none"]) #bar { display: none; }
+body:not([data-overlay="none"]) #rotateHint { display: none; }
+
 @media (prefers-reduced-motion: reduce) {
   #scene.kenburns, .crt-flick, .crt-bar .rec i { animation: none; }
   body.scare #world { animation: none; }
